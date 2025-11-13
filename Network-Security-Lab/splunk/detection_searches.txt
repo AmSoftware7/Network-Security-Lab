@@ -1,0 +1,13 @@
+# Brute-force detection
+index=windows EventCode=4625
+| stats count by Account_Name, IpAddress
+| where count > 10
+
+# Port scan detection
+index=zeek conn
+| stats count by id.orig_h
+| where count > 50
+
+# Malware signature alerts (example index/source)
+index=security onion signature
+| stats count by signature

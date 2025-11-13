@@ -1,0 +1,1 @@
+# Paste sample firewall logs here

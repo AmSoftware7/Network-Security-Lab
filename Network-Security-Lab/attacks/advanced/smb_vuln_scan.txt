@@ -1,0 +1,2 @@
+nmap --script smb-vuln* -p445 192.168.10.10
+# Paste scan output here

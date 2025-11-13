@@ -1,0 +1,36 @@
+<dashboard>
+  <label>Network Security Detection Dashboard</label>
+
+  <row>
+    <panel>
+      <title>Brute-Force Attempts</title>
+      <chart>
+        <search>
+          <query>index=windows EventCode=4625 | stats count by Account_Name, IpAddress</query>
+        </search>
+      </chart>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Port Scan Detection</title>
+      <chart>
+        <search>
+          <query>index=zeek conn | stats count by id.orig_h</query>
+        </search>
+      </chart>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Malware Alerts</title>
+      <chart>
+        <search>
+          <query>index=security onion signature | stats count by signature</query>
+        </search>
+      </chart>
+    </panel>
+  </row>
+</dashboard>
